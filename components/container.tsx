@@ -7,5 +7,5 @@ interface Props {
 }
 
 export const Container: React.FC<Props & PropsWithChildren> = ({ className, children }) => {
-  return <SafeAreaView className={cn('', className)}>{children}</SafeAreaView>;
+  return <SafeAreaView className={cn('mx-4', className)}>{children}</SafeAreaView>;
 };

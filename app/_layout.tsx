@@ -1,46 +1,54 @@
 import '@/global.css';
 
 import { PortalHost } from '@rn-primitives/portal';
-import { Slot } from 'expo-router';
+import { router, Slot, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useColorScheme } from 'nativewind';
-import { useFonts } from 'expo-font';
-import { View } from 'react-native';
+import { SafeAreaView, Text, View } from 'react-native';
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
+import {
+  Nunito_400Regular,
+  Nunito_400Regular_Italic,
+  Nunito_500Medium,
+  Nunito_500Medium_Italic,
+  Nunito_600SemiBold,
+  Nunito_600SemiBold_Italic,
+  Nunito_700Bold,
+  Nunito_700Bold_Italic,
+  Nunito_800ExtraBold,
+  Nunito_800ExtraBold_Italic,
+  Nunito_900Black,
+  Nunito_900Black_Italic,
+  useFonts,
+} from '@expo-google-fonts/nunito';
+
+export { ErrorBoundary } from 'expo-router';
 
 export default function RootLayout() {
-  const { colorScheme } = useColorScheme();
-  const [fontLoaded] = useFonts({
-    'Nunito-ExtraLight': require('.././assets/fonts/Nunito/static/Nunito-ExtraLight.ttf'),
-    'Nunito-ExtraLightItalic': require('.././assets/fonts/Nunito/static/Nunito-ExtraLightItalic.ttf'),
-    'Nunito-Light': require('.././assets/fonts/Nunito/static/Nunito-Light.ttf'),
-    'Nunito-LightItalic': require('.././assets/fonts/Nunito/static/Nunito-LightItalic.ttf'),
-    'Nunito-Regular': require('.././assets/fonts/Nunito/static/Nunito-Regular.ttf'),
-    'Nunito-Italic': require('.././assets/fonts/Nunito/static/Nunito-Italic.ttf'),
-    'Nunito-Medium': require('.././assets/fonts/Nunito/static/Nunito-Medium.ttf'),
-    'Nunito-MediumItalic': require('.././assets/fonts/Nunito/static/Nunito-MediumItalic.ttf'),
-    'Nunito-SemiBold': require('.././assets/fonts/Nunito/static/Nunito-SemiBold.ttf'),
-    'Nunito-SemiBoldItalic': require('.././assets/fonts/Nunito/static/Nunito-SemiBoldItalic.ttf'),
-    'Nunito-Bold': require('.././assets/fonts/Nunito/static/Nunito-Bold.ttf'),
-    'Nunito-BoldItalic': require('.././assets/fonts/Nunito/static/Nunito-BoldItalic.ttf'),
-    'Nunito-ExtraBold': require('.././assets/fonts/Nunito/static/Nunito-ExtraBold.ttf'),
-    'Nunito-ExtraBoldItalic': require('.././assets/fonts/Nunito/static/Nunito-ExtraBoldItalic.ttf'),
-    'Nunito-Black': require('.././assets/fonts/Nunito/static/Nunito-Black.ttf'),
-    'Nunito-BlackItalic': require('.././assets/fonts/Nunito/static/Nunito-BlackItalic.ttf'),
+  const [loaded, error] = useFonts({
+    Nunito_400Regular,
+    Nunito_400Regular_Italic,
+    Nunito_500Medium,
+    Nunito_500Medium_Italic,
+    Nunito_600SemiBold,
+    Nunito_600SemiBold_Italic,
+    Nunito_700Bold,
+    Nunito_700Bold_Italic,
+    Nunito_800ExtraBold,
+    Nunito_800ExtraBold_Italic,
+    Nunito_900Black,
+    Nunito_900Black_Italic,
   });
 
-  if (!fontLoaded) {
-    return null;
-  }
+  console.log(error);
+
+  if (!loaded) return null;
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="relative flex-1">
       <StatusBar style="light" />
-      <Slot />
+      <View className="flex-1">
+        <Stack screenOptions={{ headerShown: false }} />
+      </View>
       <PortalHost />
     </View>
   );
